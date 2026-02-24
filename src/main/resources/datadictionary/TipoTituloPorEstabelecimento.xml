@@ -1,0 +1,39 @@
+<metadados
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd"
+    xsi:schemaLocation="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd">
+    <table name="BH_TCCESTTIT" sequenceField="SEQUENCIA" sequenceType="A" nativo="N">
+        <description><![CDATA[Estabelecimento por Tipo Título (Conciliadora)]]></description>
+        <primaryKey>
+            <field name="CODTIPTIT"/>
+            <field name="SEQUENCIA"/>
+        </primaryKey>
+        <instances>
+            <instance name="BhTipoTituloEstabelecimento">
+                <description><![CDATA[Estabelecimento por Tipo Título (Conciliadora)]]></description>
+                <relationShip>
+                    <relation entityName="bhConciliadoraEstabelecimento">
+                        <fields>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO" />
+                        </fields>
+                        <expression><![CDATA[@ref-param[force-one-to-one=true]this.ATIVO='S']]></expression>
+                    </relation>
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODTIPTIT" dataType="I" allowSearch="S" nullable="N" order="1">
+                <description><![CDATA[Cód. Tipo Título]]></description>
+                <properties>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="SEQUENCIA" dataType="I" allowSearch="S" nullable="N" order="2">
+                <description><![CDATA[Sequência]]></description>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="S" tamanho="20" allowSearch="S" nullable="N" isPresentation="S" order="3">
+                <description><![CDATA[Estabelecimento]]></description>
+            </field>
+        </fields>
+    </table>
+</metadados>

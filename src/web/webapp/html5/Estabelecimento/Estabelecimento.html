@@ -1,0 +1,12 @@
+<sk-application ng-controller="EstabelecimentoController as ctrl" layout="row" creation-complete="init()" flex>
+    <sk-dynaform
+        sk-id="ctrl.dynaformID"
+        sk-entity-name="bhConciliadoraEstabelecimento"
+        sk-on-dynaform-loaded="ctrl.onDynaformLoaded(dynaform, dataset)"
+        sk-other-options-loader="ctrl.otherOptionsLoader(dynaform)"
+        sk-show-filter="true"
+        sk-skip-start-page="true"
+    >
+
+    </sk-dynaform>
+</sk-application>

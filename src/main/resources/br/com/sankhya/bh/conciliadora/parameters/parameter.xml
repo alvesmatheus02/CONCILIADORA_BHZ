@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE parameters >
+<parameters group-name=":name"
+            data-source="br.com.sankhya.modelcore.util.MGECoreParameter">
+
+
+    <!-- todo: ser� exclu�do futuramente -->
+    <parameter name="br.com.sankhya.bh.conciliadora.urivenda"
+               key="BH_CONURIVENDA" type="string" cacheable="false" required="false"
+               default="http://webservice.conciliadora.com.br/WSConciliadoraCliente/WSCACliente.svc"
+               description="Conciliadora URI Envio de Vendas (Obsoleto)"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.urlvenda"
+               key="BH_CONURLVENDA" type="string" cacheable="false" required="false"
+               default="http://webservice.conciliadora.com.br/"
+               description="Conciliadora URL Envio de Vendas"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.hostvenda"
+               key="BH_CONHOSTVENDA" type="string" cacheable="false" required="false"
+               default="webservice.conciliadora.com.br"
+               description="Conciliadora Host Envio de Vendas"
+
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.soapvenda"
+               key="BH_CONSOAPVENDA" type="string" cacheable="false" required="false"
+               default="http://tempuri.org/IWSCACliente/XmlVendaCliente"
+               description="Conciliadora SOAP Action Envio Vendas"
+
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.tokenapi"
+               key="BH_CONTOKENAPI" type="string" cacheable="false" required="false"
+               default=""
+               description="Conciliadora Token de Acesso API"
+
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.filtrarestabelecimento"
+               key="BH_CONFILEST" type="boolean" cacheable="true" required="false"
+               default="true"
+               description="Conciliadora Filtrar Estabelecimento API"
+
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.topbaixa"
+               key="BH_CONTOPBAIXA" type="int" cacheable="false" required="false"
+               default="0"
+               description="Conciliadora TOP Baixa Pagamentos"
+
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.topbaixatxaluguel"
+               key="BH_CONTOPBTXAL" type="int" cacheable="true" required="false"
+               default="0"
+               description="Conciliadora TOP Baixa Taxa de Aluguel"
+               module="G"/>
+
+
+    <parameter name="br.com.sankhya.bh.conciliadora.diaslimpalog"
+               key="BH_DIASLIMLOG" type="int" cacheable="true" required="false"
+               default="3"
+               description="Determina o perioodo de Logs que serao deletados"
+
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.codusupdr"
+               key="BH_CONUSUPDR" type="int" cacheable="true" required="false"
+               default="0"
+               description="C�d. Usu�rio Padr�o da Concilia��o"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.diaretapi"
+               key="BH_CONDRAPI" type="int" cacheable="true" required="false"
+               default="3"
+               description="Dias retroa��o p/ BUSCA na API."
+               module="G"/>
+
+    <!-- CRONs dos jobs de envio/busca -->
+    <parameter name="br.com.sankhya.bh.conciliadora.cronjobvenda"
+               key="BH_CONCRONVEN" type="string" cacheable="true" required="false"
+               default="0 0 18 ? * *"
+               description="CRON Envio de Vendas (JOB) "
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.cronjobpagamento"
+               key="BH_CONCRONPAG" type="string" cacheable="true" required="false"
+               default="0 30 17 ? * *"
+               description="CRON Busca Pagamento (JOB) "
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.cronjobcancelamento"
+               key="BH_CONCRONCAN" type="string" cacheable="true" required="false"
+               default="0 30 17 ? * *"
+               description="CRON Busca Cancelamento (JOB) "
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.cronjobtaxaaluguel"
+               key="BH_CONCRONTAX" type="string" cacheable="true" required="false"
+               default="0 30 17 ? * *"
+               description="CRON Busca Taxa Aluguel (JOB) "
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.cronjobaluguelpv"
+               key="BH_CONCRONAPV" type="string" cacheable="true" required="false"
+               default="0 30 16 ? * *"
+               description="CRON Busca Aluguel PV (JOB) "
+               module="G"/>
+
+    <!-- CRON dos jobs exclusao de logs -->
+    <parameter name="br.com.sankhya.bh.conciliadora.cronlimpalog"
+               key="BH_CRONLIMPLOG" type="string" cacheable="true" required="false"
+               default="0 30 19 ? * *"
+               description="CRON exclus�o de logs"
+               module="G"/>
+
+
+    <!-- Chave dos jobs de busca -->
+    <parameter name="br.com.sankhya.bh.conciliadora.buscapagamento"
+               key="BH_CONBUSCAPAG" type="boolean" cacheable="false" required="false"
+               default="true"
+               description="Buscar Pagamentos (JOB) ?"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.buscacancelamento"
+               key="BH_CONBUSCACAN" type="boolean" cacheable="false" required="false"
+               default="true"
+               description="Buscar Cancelamentos (JOB) ?"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.buscataxaaluguel"
+               key="BH_CONBUSCATAX" type="boolean" cacheable="false" required="false"
+               default="true"
+               description="Buscar Taxas de Aluguel (JOB) ?"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.aluguelpv"
+               key="BH_CONALUPV" type="boolean" cacheable="false" required="false"
+               default="false"
+               description="Ativar aluguel de ponto de venda ?"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.financeiro.validatiptit"
+               key="BH_VALTIPTIT" type="boolean" cacheable="false" required="false"
+               default="false"
+               description="Ativar validacao do Tipos de Titulo (Parceiro ADM)  ?"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.financeiro.concilia"
+               key="BH_CONCTIT" type="boolean" cacheable="true" required="false"
+               default="true"
+               description="Conciliar financeiros na Mov. Bancária?"
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.cronjobcorrigeparceiro"
+               key="BH_CONCRONCPA" type="string" cacheable="true" required="false"
+               default=" 0 0 6 ? * 7 "
+               description="CRON Corrige parceiros (JOB) "
+               module="G"/>
+
+    <parameter name="br.com.sankhya.bh.conciliadora.somadescacresvlrdesdob"
+               key="BH_CONSDAVLRDE" type="boolean" cacheable="true" required="false"
+               default="false"
+               description="Somar desconto/acréscimo no valor desdobramento?"
+               module="G"/>
+
+</parameters>

@@ -1,0 +1,188 @@
+<metadata>
+    <scripts nomeObjeto="BH_FC_CON_GET_NUM_PARCELAS_GERAL" tipoObjeto="FUNCTION" nomeTabela="BH_FC_CON_GET_NUM_PARCELAS_GERAL" executar="SE_NAO_EXISTIR">
+        <sqlOracle><![CDATA[
+            /*
+            Pertence a integração com a Conciliadora.
+            */
+DECLARE
+    V_EXISTS int := 0;
+BEGIN
+  SELECT 1 INTO V_EXISTS FROM USER_OBJECTS WHERE OBJECT_TYPE = 'FUNCTION' AND OBJECT_NAME = 'BH_FC_CON_GET_NUM_PARCELAS_GR';
+EXCEPTION WHEN NO_DATA_FOUND THEN
+    EXECUTE IMMEDIATE '
+            CREATE OR REPLACE FUNCTION BH_FC_CON_GET_NUM_PARCELAS_GR(P_NUFIN INT) RETURN INT
+IS
+V_COUNT_PARCELA INT;
+V_VLRDESDOB FLOAT;
+V_NUNOTA INT;
+V_NUMNOTA INT;
+V_CODPARC INT;
+V_CODEMP INT;
+V_DTNEG DATE;
+V_COD_AUT VARCHAR(30);
+V_NSU VARCHAR(30);
+V_TID VARCHAR(30);
+
+BEGIN
+        SELECT
+            FIN.NUNOTA, FIN.NUMNOTA, FIN.CODEMP, BH_FC_CON_GET_NSU(FIN.NUFIN), BH_FC_CON_GET_TID(FIN.NUFIN), BH_FC_CON_GET_AUT(FIN.NUFIN)
+            INTO V_NUNOTA, V_NUMNOTA, V_CODEMP, V_NSU, V_TID, V_COD_AUT
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE
+            FIN.NUFIN = P_NUFIN;
+
+
+		-- 1 TENTAR PELA AUTORIZACAO
+		SELECT
+			 count(1) INTO V_COUNT_PARCELA
+		FROM TGFFIN FIN
+		WHERE
+			-- somente receita
+			FIN.RECDESP = 1
+			-- empresa
+		AND ( FIN.CODEMP = V_CODEMP)
+			-- filtrando o n de nota da central ou direto do financeiro (aloc)
+		AND ( FIN.NUNOTA = V_NUNOTA OR FIN.NUMNOTA = V_NUMNOTA)
+		-- AUTORIZACAO
+		AND (BH_FC_CON_GET_AUT(FIN.NUFIN) = V_COD_AUT);
+
+
+		IF V_COUNT_PARCELA > 0 THEN
+			RETURN V_COUNT_PARCELA;
+		END IF;
+
+		-- 3 TENTAR PELO TID
+		SELECT
+			 count(1) INTO V_COUNT_PARCELA
+		FROM TGFFIN FIN
+		WHERE
+			-- somente receita
+			FIN.RECDESP = 1
+			-- empresa
+		AND ( FIN.CODEMP = V_CODEMP)
+			-- filtrando o n de nota da central ou direto do financeiro (aloc)
+		AND ( FIN.NUNOTA = V_NUNOTA OR FIN.NUMNOTA = V_NUMNOTA)
+			-- TID
+		AND (BH_FC_CON_GET_TID(FIN.NUFIN) = V_TID);
+
+		IF V_COUNT_PARCELA > 0 THEN
+			RETURN V_COUNT_PARCELA;
+		END IF;
+
+		-- 3 TENTAR PELO NSU
+		SELECT
+			 count(1) INTO V_COUNT_PARCELA
+		FROM TGFFIN FIN
+		WHERE
+			-- somente receita
+			FIN.RECDESP = 1
+			-- empresa
+		AND ( FIN.CODEMP = V_CODEMP)
+			-- filtrando o n de nota da central ou direto do financeiro (aloc)
+		AND ( FIN.NUNOTA = V_NUNOTA OR FIN.NUMNOTA = V_NUMNOTA)
+			-- NSU
+		AND (BH_FC_CON_GET_NSU(FIN.NUFIN) = V_NSU);
+
+        RETURN V_COUNT_PARCELA;
+
+END;
+	';
+END;
+
+        ]]></sqlOracle>
+
+        <sqlMSSQL><![CDATA[
+/*
+    Pertence a integração com a Conciliadora.
+    Retorna o número total de parcelas agrupando determinada transação apartir de sua nota de venda.
+*/
+CREATE OR ALTER FUNCTION BH_FC_CON_GET_NUM_PARCELAS_GERAL(@P_NUFIN INT) RETURNS INT
+/*
+    Pertence a integração com a Conciliadora.
+*/
+as
+BEGIN
+    DECLARE
+        @COUNT_PARCELA     INT,
+        @VLRDESDOB   FLOAT,
+        @NUNOTA      INT,
+		@NUMNOTA     INT,
+        @CODPARC     INT,
+        @CODEMP      INT,
+        @DTNEG       DATE,
+		@COD_AUT     VARCHAR(30),
+		@NSU         VARCHAR(30),
+        @TID         VARCHAR(30);
+
+        SELECT
+            @NUNOTA = FIN.NUNOTA,
+			@NUMNOTA = FIN.NUMNOTA,
+			@CODEMP = FIN.CODEMP,
+            @NSU = BH_FC_CON_GET_NSU(FIN.NUFIN),
+            @TID = BH_FC_CON_GET_TID(FIN.NUFIN),
+			@COD_AUT = BH_FC_CON_GET_AUT(FIN.NUFIN)
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE
+            FIN.NUFIN = @P_NUFIN;
+
+
+		-- 1 TENTAR PELA AUTORIZACAO
+		SELECT
+			@COUNT_PARCELA = count(1)
+		FROM TGFFIN FIN
+		WHERE
+			-- somente receita
+			FIN.RECDESP = 1
+			-- empresa
+		AND ( FIN.CODEMP = @CODEMP)
+			-- filtrando o n de nota da central ou direto do financeiro (aloc)
+		AND ( FIN.NUNOTA = @NUNOTA OR FIN.NUMNOTA = @NUMNOTA)
+		-- AUTORIZACAO
+		AND (BH_FC_CON_GET_AUT(FIN.NUFIN) = @COD_AUT);
+
+
+		IF @COUNT_PARCELA > 0 BEGIN
+			RETURN @COUNT_PARCELA;
+		END
+
+		-- 3 TENTAR PELO TID
+		SELECT
+			@COUNT_PARCELA = count(1)
+		FROM TGFFIN FIN
+		WHERE
+			-- somente receita
+			FIN.RECDESP = 1
+			-- empresa
+		AND ( FIN.CODEMP = @CODEMP)
+			-- filtrando o n de nota da central ou direto do financeiro (aloc)
+		AND ( FIN.NUNOTA = @NUNOTA OR FIN.NUMNOTA = @NUMNOTA)
+			-- TID
+		AND (BH_FC_CON_GET_TID(FIN.NUFIN) = @TID)
+
+		IF @COUNT_PARCELA > 0 BEGIN
+			RETURN @COUNT_PARCELA;
+		END;
+
+		-- 3 TENTAR PELO NSU
+		SELECT
+			@COUNT_PARCELA = count(1)
+		FROM TGFFIN FIN
+		WHERE
+			-- somente receita
+			FIN.RECDESP = 1
+			-- empresa
+		AND ( FIN.CODEMP = @CODEMP)
+			-- filtrando o n de nota da central ou direto do financeiro (aloc)
+		AND ( FIN.NUNOTA = @NUNOTA OR FIN.NUMNOTA = @NUMNOTA)
+			-- NSU
+		AND (BH_FC_CON_GET_NSU(FIN.NUFIN) = @NSU)
+
+        RETURN @COUNT_PARCELA;
+
+END;
+
+]]></sqlMSSQL>
+    </scripts>
+</metadata>

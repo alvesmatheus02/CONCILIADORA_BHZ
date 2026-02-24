@@ -1,0 +1,23 @@
+<metadados
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd"
+    xsi:schemaLocation="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd">
+    <table name="TGFPAR" nativo="S">
+        <primaryKey>
+            <field name="CODPARC" />
+        </primaryKey>
+        <instances>
+            <instance name="Parceiro" nativo="S" />
+            <instance name="BhParceiroLocacaoPontoVenda" nativo="N">
+                <description><![CDATA[Parceiro Locação Ponto Venda]]></description>
+            </instance>           
+            <instance name="bhParceiroOriginal" nativo="N">
+                <description><![CDATA[Parceiro Original]]></description>
+            </instance>
+
+        </instances>
+        <fields>
+            <field name="CODPARC" dataType="I" nativo="S" />
+        </fields>
+    </table>
+</metadados>

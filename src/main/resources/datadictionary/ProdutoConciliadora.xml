@@ -1,0 +1,33 @@
+<metadata>
+    <table name="BH_TCCPRO" sequenceType="M" presentationField="DESCRCC">
+        <description><![CDATA[Produtos Conciliadora]]></description>
+        <primaryKey>
+            <field name="CODPRODCC"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraProduto">
+                <description><![CDATA[ProdutosConciliadora]]></description>
+                <controls>
+                    <control resourceId="br.com.sankhya.bh.conciliadora.produto" contexto=":name">
+                        <description><![CDATA[(Conciliadora) Produto]]></description>
+                        <url><![CDATA[${dynaform:bhConciliadoraProduto}]]></url>
+                    </control>
+                </controls>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODPRODCC" systemField="N" dataType="I" presentationType="P" calculated="N" allowSearch="S" allowDefault="S" visibleOnSearch="S" allowNull="N">
+                <description><![CDATA[Código Produto]]></description>
+            </field>
+            <field name="DESCRCC" systemField="N" dataType="S" tamanho="50" presentationType="P" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S" allowNull="S" isPresentation="S">
+                <description><![CDATA[Descrição]]></description>
+            </field>
+            <field name="CODOPERCC" systemField="N" dataType="I" presentationType="P" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S" allowNull="S">
+                <description><![CDATA[Código da Operadora]]></description>
+            </field>
+            <field name="DESCROPERCC" systemField="N" dataType="S" tamanho="50" presentationType="P" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S" allowNull="S">
+                <description><![CDATA[Descrição Operadora]]></description>
+            </field>
+        </fields>
+    </table>
+</metadata>

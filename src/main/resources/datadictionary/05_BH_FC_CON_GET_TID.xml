@@ -1,0 +1,44 @@
+<metadata>
+    <scripts nomeObjeto="BH_FC_CON_GET_TID" tipoObjeto="FUNCTION" nomeTabela="BH_FC_CON_GET_TID" executar="SE_NAO_EXISTIR">
+        <sqlOracle><![CDATA[
+         /*
+    Pertence a integração com a Conciliadora.
+*/
+CREATE FUNCTION BH_FC_CON_GET_TID(P_NUFIN INT) RETURN VARCHAR
+IS
+
+V_RETORNO VARCHAR(100);
+
+BEGIN
+        SELECT NVL(FIN.BH_CON_TID, TEF.IDENTIFICACAOTEF) INTO V_RETORNO
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE FIN.NUFIN = P_NUFIN;
+
+        RETURN V_RETORNO;
+
+END;
+
+]]></sqlOracle>
+        <sqlMssql><![CDATA[
+   /*
+    Pertence a integração com a Conciliadora.
+*/
+CREATE FUNCTION BH_FC_CON_GET_TID(@P_NUFIN INT) RETURNS VARCHAR(100)
+as
+BEGIN
+    DECLARE
+        @RETORNO     VARCHAR(100)
+
+
+        SELECT @RETORNO = isnull(FIN.BH_CON_TID, TEF.IDENTIFICACAOTEF)
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE FIN.NUFIN = @P_NUFIN;
+
+        RETURN @RETORNO;
+
+END;
+]]></sqlMssql>
+    </scripts>
+</metadata>

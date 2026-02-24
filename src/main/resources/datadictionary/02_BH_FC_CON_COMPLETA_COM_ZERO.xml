@@ -1,0 +1,49 @@
+<metadata>
+    <scripts nomeObjeto="BH_FC_CON_COMPLETA_COM_ZERO" tipoObjeto="FUNCTION" nomeTabela="BH_FC_CON_COMPLETA_COM_ZERO" executar="SE_NAO_EXISTIR">
+        <sqlOracle><![CDATA[
+CREATE OR REPLACE FUNCTION BH_FC_CON_COMPLETA_COM_ZERO(P_VALOR VARCHAR2, P_QTDZEROS NUMBER) RETURN VARCHAR2
+as
+    v_RETORNO VARCHAR2(100);
+BEGIN
+
+    IF REGEXP_LIKE(P_VALOR,'\D') THEN
+        RETURN P_VALOR;
+    end if;
+	v_RETORNO := P_VALOR;
+    IF LENGTH(P_VALOR) < P_QTDZEROS THEN
+        SELECT LPAD(P_VALOR, P_QTDZEROS, '0') INTO v_RETORNO FROM DUAL;
+    END IF;
+
+    RETURN v_RETORNO;
+END;
+]]></sqlOracle>
+        <sqlMSSQL><![CDATA[
+/*
+    Pertence a integração com a Conciliadora.
+    Usada para enviar vendas para a API.
+*/
+
+CREATE OR ALTER FUNCTION BH_FC_CON_COMPLETA_COM_ZERO(@P_VALOR VARCHAR(100), @P_QTDZEROS INT) RETURNS VARCHAR(100)
+ as
+ BEGIN
+	DECLARE
+		@RETORNO VARCHAR(100),
+		@TAMANHO INT;
+	BEGIN
+
+		SET @TAMANHO = len(@P_VALOR);
+
+		IF(@TAMANHO > @P_QTDZEROS)
+		BEGIN
+			RETURN RIGHT(@P_VALOR,@P_QTDZEROS)
+		END
+
+		SELECT @RETORNO = RIGHT(replicate('0', @P_QTDZEROS - len(@P_VALOR)) + @P_VALOR,@P_QTDZEROS) FROM DUAL;
+
+		RETURN @RETORNO;
+	END
+ END;
+
+]]></sqlMSSQL>
+    </scripts>
+</metadata>

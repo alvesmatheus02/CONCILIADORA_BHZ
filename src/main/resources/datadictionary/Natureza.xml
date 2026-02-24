@@ -1,0 +1,17 @@
+<metadados
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd"
+    xsi:schemaLocation="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd">
+    <table name="TGFNAT" nativo="S">
+        <primaryKey>
+            <field name="CODNAT" />
+        </primaryKey>
+        <instances>
+            <instance name="Natureza" nativo="S" />
+            <instance name="BhNaturezaDespesa">
+                <description><![CDATA[Natureza Despesa]]></description>
+            </instance>
+        </instances>
+        <fields/>
+    </table>
+</metadados>

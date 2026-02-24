@@ -1,0 +1,70 @@
+<metadados
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd"
+    xsi:schemaLocation="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd">
+    <table name="TGFTIT" nativo="S">
+        <primaryKey>
+            <field name="CODTIPTIT" />
+        </primaryKey>
+        <instances>
+            <instance name="TipoTitulo" nativo="S">
+                <relationShip>
+                    <relation entityName="bhConciliadoraProduto" remove="S">
+                        <fields>
+                            <field localName="BH_CON_CODPRODCC" targetName="CODPRODCC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="bhConciliadoraMeioCaptura" remove="S">
+                        <fields>
+                            <field localName="BH_CON_CODMDC" targetName="CODMDC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhTipoTituloEstabelecimento" relation="OneToMany">
+                        <fields>
+                            <field localName="CODTIPTIT" targetName="CODTIPTIT"/>
+                        </fields>
+                    </relation>
+                </relationShip>
+            </instance>
+            <instance name="BhTipoTituloDespesa">
+                <description><![CDATA[Tipo de Título Despesa]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="BH_CON_CODPRODCC" dataType="I" presentationType="P" nullable="S" nativo="N">
+                <description><![CDATA[(Conciliadora) Cód. Produto Cartão]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_CODMDC" dataType="I" presentationType="P" nullable="S" nativo="N">
+                <description><![CDATA[(Conciliadora) Cód. Meio Captura]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_PARTICIPACONCILIADORA" dataType="S" tamanho="1" presentationType="P" nullable="S" nativo="N">
+                <description><![CDATA[(Conciliadora) Participa da Integração com a Conciliadora]]></description>
+                <fieldOptions>
+                    <option value="S">Sim</option>
+                    <option value="N">Não</option>
+                </fieldOptions>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_CONMODALIDADE" dataType="S" tamanho="1" nullable="S" nativo="N">
+                <description><![CDATA[(Conciliadora) Modalidade Conciliadora]]></description>
+                <fieldOptions>
+                    <option value="0">Débito</option>
+                    <option value="1">Crédito a Vista</option>
+                    <option value="2">Crédito Parcelado</option>
+                    <option value="3">Benefício</option>
+                </fieldOptions>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+        </fields>
+    </table>
+</metadados>

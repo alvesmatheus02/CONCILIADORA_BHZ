@@ -1,0 +1,27 @@
+<metadata>
+    <table name="BH_TCCOPC" sequenceType="M" presentationField="DESCRMDC">
+        <description><![CDATA[MeioCapturaConciliadora]]></description>
+        <primaryKey>
+            <field name="CODMDC"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraMeioCaptura">
+                <description><![CDATA[MeioCapturaConciliadora]]></description>
+                <controls>
+                    <control resourceId="br.com.sankhya.bh.conciliadora.meiocaptura" contexto=":name">
+                        <description><![CDATA[(Conciliadora) Meio Captura]]></description>
+                        <url><![CDATA[${dynaform:bhConciliadoraMeioCaptura}]]></url>
+                    </control>
+                </controls>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODMDC" systemField="N" dataType="I" presentationType="P" calculated="N" allowSearch="S" allowDefault="S" visibleOnSearch="S" allowNull="N">
+                <description><![CDATA[Código Produto]]></description>
+            </field>
+            <field name="DESCRMDC" systemField="N" dataType="S" tamanho="50" presentationType="P" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S" allowNull="S" isPresentation="S">
+                <description><![CDATA[Descrição]]></description>
+            </field>
+        </fields>
+    </table>
+</metadata>

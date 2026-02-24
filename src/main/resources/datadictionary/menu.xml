@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<metadados>
+    <controlRelations>
+        <ctrlRelationship fromCtrl="4019" toCtrl="br.com.sankhya.bh.conciliadora.estabelecimento"/>
+        <ctrlRelationship fromCtrl="4019" toCtrl="br.com.sankhya.bh.conciliadora.produto"/>
+        <ctrlRelationship fromCtrl="4019" toCtrl="br.com.sankhya.bh.conciliadora.meiocaptura"/>
+    </controlRelations>
+</metadados>

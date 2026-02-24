@@ -1,0 +1,40 @@
+<metadata>
+    <scripts nomeObjeto="BH_FC_CON_RETIRA_ZERO_ESQUERDA" tipoObjeto="FUNCTION" nomeTabela="BH_FC_CON_RETIRA_ZERO_ESQUERDA" executar="SE_NAO_EXISTIR">
+        <sqlOracle><![CDATA[
+/*
+    Pertence a integração com a Conciliadora.
+    Usada para enviar vendas para a API.
+*/
+
+CREATE OR REPLACE FUNCTION BH_FC_CON_RETIRA_ZERO_ESQUERDA(P_CODAUT VARCHAR2) RETURN VARCHAR2
+IS
+v_RETORNO VARCHAR2(100);
+ BEGIN
+
+	SELECT SUBSTR(P_CODAUT,REGEXP_INSTR(P_CODAUT, '%[a-z,1-9]%'),LENGTH(RTRIM(P_CODAUT))) INTO v_RETORNO FROM DUAL;
+	RETURN v_RETORNO;
+ END;
+
+
+]]></sqlOracle>
+        <sqlMSSQL><![CDATA[
+/*
+    Pertence a integração com a Conciliadora.
+    Usada para enviar vendas para a API.
+*/
+
+CREATE OR ALTER FUNCTION BH_FC_CON_RETIRA_ZERO_ESQUERDA(@P_CODAUT VARCHAR(100)) RETURNS VARCHAR(100)
+ as
+ BEGIN
+	DECLARE
+		@RETORNO VARCHAR(100)
+	BEGIN
+		SELECT @RETORNO = SUBSTRING(@P_CODAUT,PATINDEX('%[a-z,1-9]%',@P_CODAUT),LEN(@P_CODAUT)) FROM DUAL;
+		RETURN @RETORNO;
+	END
+ END;
+
+]]></sqlMSSQL>
+
+    </scripts>
+</metadata>

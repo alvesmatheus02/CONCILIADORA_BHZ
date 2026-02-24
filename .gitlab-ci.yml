@@ -1,0 +1,146 @@
+image: gradle:jdk8-alpine
+
+stages:
+    - configure
+    - test
+    - code_analysis
+    - deploy
+
+include:
+    - template: Code-Quality.gitlab-ci.yml
+
+#service:
+#  - docker:dind
+
+variables:
+    GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+    GRADLE_USER_HOME: /cache/.gradle
+
+before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+#  - export CI_MERGE_REQUEST_ID=$(curl -s "http://sankhyatec.mgcloud.net.br/api/v4/projects/$CI_PROJECT_ID/merge_requests?private_token=$GITLAB_TOKEN&state=opened" | jq -r ".[]|select(.sha == \"$CI_COMMIT_SHA\")|.iid")
+#  - echo $CI_MERGE_REQUEST_ID
+
+
+cache: &global_cache
+    key: ${CI_COMMIT_REF_SLUG}
+    policy: pull-push
+    paths:
+        - build
+        - .gradle
+
+configure:
+    stage: configure
+    script:
+        - rm -Rf build/ || true
+        - ./gradlew configureExtension
+    tags:
+        - docker
+    only:
+        refs:
+            - merge_requests
+            - master
+        changes:
+            - src/**/*.{kt,java,xml}
+    cache:
+        # inherit all global cache settings
+        <<: *global_cache
+
+
+#sonarqube:issues:
+#    stage: code_analysis
+#    allow_failure: true
+#    tags:
+#        - docker
+#    script:
+#        - ./gradlew sonarqube -Dsonar.host.url=$SONAR_URL -Dsonar.login=$SONAR_LOGIN  -Dsonar.gitlab.commit_sha=$CI_COMMIT_SHA -Dsonar.gitlab.ref_name=$CI_COMMIT_REF_NAME -Dsonar.gitlab.project_id=$CI_PROJECT_ID -Dsonar.qualitygate.wait=true -Dsonar.projectKey=$CI_PROJECT_NAME
+#    only:
+#        refs:
+#            - merge_requests
+#            - master
+#        changes:
+#            - src/**/*.{kt,java,xml}
+
+#code_quality:
+#    rules:
+#        - if: '$CODE_QUALITY_DISABLED'
+#          when: never
+#        - if: '$CI_PIPELINE_SOURCE == "merge_request_event"' # Run code quality job in merge request pipelines
+#        - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'      # Run code quality job in pipelines on the master branch (but not in other branch pipelines)
+#        - if: '$CI_COMMIT_TAG'                               # Run code quality job in pipelines for tags
+#    stage: test
+#    tags:
+#        - docker
+#    after_script:
+#        - docker info
+#        - cat gl-code-quality-report.json | docker run -i stedolan/jq -c 'map({check_name,description,fingerprint,location})' > codeclimate.json
+#    artifacts:
+#        expose_as: 'Code Quality Report'
+#        paths: [codeclimate.json]
+
+
+teste:
+    stage: test
+    script: ./gradlew check
+    tags:
+        - docker
+    only:
+        refs:
+            - merge_requests
+            - master
+        changes:
+            - src/**/*.{kt,java,xml}
+    artifacts:
+        reports:
+            junit: build/test-results/test/TEST-*.xml
+
+coverage:
+    stage: code_analysis
+    allow_failure: true
+    needs:
+        -   job: teste
+            artifacts: true
+    script:
+        - ./gradlew jacocoTestReport
+        - cat build/reports/jacoco/test/html/index.html | grep -o '.*' || true
+    tags:
+        - docker
+    coverage: "/Total.*?([0-9]{1,3})%/"
+    only:
+        refs:
+            - merge_requests
+            - master
+        changes:
+            - src/**/*.{kt,java,xml}
+    artifacts:
+        reports:
+            junit:
+                - build/test-results/test/**/TEST-*.xml
+                - build/test-results/test/TEST-*.xml
+    cache:
+        <<: *global_cache
+        policy: pull
+
+
+build:
+    stage: deploy
+    script:
+        - rm dist/ || true
+        - ./gradlew buildExtension
+    tags:
+        - docker
+    only:
+        refs:
+            - master
+            - merge_requests
+        changes:
+            - src/**/*.{kt,java,xml}
+    cache:
+        <<: *global_cache
+        policy: pull
+    artifacts:
+        paths:
+            - dist/*.ext

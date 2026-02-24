@@ -1,0 +1,168 @@
+<metadata>
+    <scripts nomeObjeto="BH_FC_CON_GET_NUM_PARCELA" tipoObjeto="FUNCTION" nomeTabela="BH_FC_CON_GET_NUM_PARCELA" executar="SE_NAO_EXISTIR">
+        <sqlOracle><![CDATA[
+            DECLARE
+                V_EXISTS int := 0;
+            BEGIN
+              SELECT 1 INTO V_EXISTS FROM USER_OBJECTS WHERE OBJECT_TYPE = 'FUNCTION' AND OBJECT_NAME = 'BH_FC_CON_GET_N_PARCELA';
+            EXCEPTION WHEN NO_DATA_FOUND THEN
+                EXECUTE IMMEDIATE '
+                    CREATE FUNCTION BH_FC_CON_GET_N_PARCELA(P_NUFIN NUMBER) RETURN NUMBER
+            IS
+                    v_RETORNO     NUMBER(10);
+                    v_VLRDESDOB   NUMBER(10);
+                    v_NUNOTA      NUMBER(10);
+                    v_CODPARC     NUMBER(10);
+                    v_CODEMP      NUMBER(10);
+                    v_DTNEG       DATE;
+                    v_NSU         VARCHAR2(30);
+                    v_TID         VARCHAR2(30);
+            BEGIN
+
+                    /* tar dados para realizar filtro no financeiro pelos agrupadores da transação.
+                        Um pedido pode ter pagamento com dois cartões, por isso o número de nota somente não basta.
+                    **/
+
+                    SELECT
+                        FIN.NUNOTA,
+                        BH_FC_CON_GET_NSU(FIN.NUFIN),
+                        BH_FC_CON_GET_TID(FIN.NUFIN) INTO v_NUNOTA, v_NSU, v_TID
+                    FROM TGFFIN FIN
+                    LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+                    WHERE
+                        FIN.NUFIN = P_NUFIN;
+
+                    SELECT
+                        PARCELA INTO v_RETORNO
+                    FROM
+                    (
+                        SELECT
+                            ROWNUM as PARCELA,
+                            FIN.NUFIN
+                        FROM TGFFIN FIN
+                        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+                        WHERE
+                            FIN.NUNOTA = v_NUNOTA
+                        AND ( BH_FC_CON_GET_NSU(FIN.NUFIN) = v_NSU or BH_FC_CON_GET_TID(FIN.NUFIN) = v_TID)
+                        ORDER BY
+                            FIN.DESDOBRAMENTO ASC
+                    ) PARCELAS
+                    WHERE
+                        PARCELAS.NUFIN = P_NUFIN;
+
+                    RETURN v_RETORNO;
+
+            END;
+                ';
+            END;
+]]></sqlOracle>
+        <sqlMssql><![CDATA[
+      /*
+    Pertence a integração com a Conciliadora.
+    Retorna o número da parcela do título agrupando determinada transação apartir de sua nota de venda.
+*/
+CREATE OR ALTER FUNCTION BH_FC_CON_GET_NUM_PARCELA(@P_NUFIN INT) RETURNS INT
+as
+BEGIN
+    DECLARE
+        @PARCELA     INT,
+        @VLRDESDOB   FLOAT,
+        @NUNOTA      INT,
+		@NUMNOTA      INT,
+        @CODPARC     INT,
+        @CODEMP      INT,
+		@COD_AUT     VARCHAR(30),
+        @DTNEG       DATE,
+        @NSU         VARCHAR(30),
+        @TID         VARCHAR(30);
+
+        /**
+            Coletar dados para realizar filtro no financeiro pelos agrupadores da transaÃ§Ã£o.
+            Um pedido pode ter pagamento com dois cartÃµes, por isso o nÃºmero de nota somente nÃ£o basta.
+        **/
+
+        SELECT
+            @NUNOTA = FIN.NUNOTA,
+			@NUMNOTA = FIN.NUMNOTA,
+			@CODEMP = FIN.CODEMP,
+            @NSU = BH_FC_CON_GET_NSU(FIN.NUFIN),
+            @TID = BH_FC_CON_GET_TID(FIN.NUFIN),
+			@COD_AUT = BH_FC_CON_GET_AUT(FIN.NUFIN)
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE
+            FIN.NUFIN = @P_NUFIN;
+
+
+		-- 1 TENTAR PELA AUTORIZACAO
+		SELECT @PARCELA = PARCELAS.PARCELA_POR_NUFIN FROM
+		(
+			SELECT
+				FIN.NUFIN,
+				ROW_NUMBER() OVER(ORDER BY FIN.DTVENC ASC) AS PARCELA_POR_NUFIN
+			FROM TGFFIN FIN
+			WHERE
+				-- somente receita
+				FIN.RECDESP = 1
+				-- empresa
+			AND ( FIN.CODEMP = @CODEMP)
+				-- filtrando o n de nota da central ou direto do financeiro (aloc)
+			AND ( FIN.NUNOTA = @NUNOTA OR FIN.NUMNOTA = @NUMNOTA)
+			-- AUTORIZACAO
+			AND (BH_FC_CON_GET_AUT(FIN.NUFIN) = @COD_AUT)
+		) PARCELAS
+		WHERE NUFIN = @P_NUFIN;
+
+		IF @PARCELA IS NOT NULL OR @PARCELA > 0 BEGIN
+			RETURN @PARCELA;
+		END
+
+		-- 3 TENTAR PELO TID
+        SELECT @PARCELA = PARCELAS.PARCELA_POR_NUFIN FROM
+		(
+			SELECT
+				FIN.NUFIN,
+				ROW_NUMBER() OVER(ORDER BY FIN.DTVENC ASC) AS PARCELA_POR_NUFIN
+			FROM TGFFIN FIN
+			WHERE
+				-- somente receita
+				FIN.RECDESP = 1
+				-- empresa
+			AND ( FIN.CODEMP = @CODEMP)
+				-- filtrando o n de nota da central ou direto do financeiro (aloc)
+			AND ( FIN.NUNOTA = @NUNOTA OR FIN.NUMNOTA = @NUMNOTA)
+				-- TID
+			AND (BH_FC_CON_GET_TID(FIN.NUFIN) = @TID)
+		) PARCELAS
+		WHERE NUFIN = @P_NUFIN;
+
+		IF @PARCELA IS NOT NULL OR @PARCELA > 0 BEGIN
+			RETURN @PARCELA;
+		END;
+
+		-- 3 TENTAR PELO NSU
+        SELECT @PARCELA = PARCELAS.PARCELA_POR_NUFIN FROM
+		(
+			SELECT
+				FIN.NUFIN,
+				ROW_NUMBER() OVER(ORDER BY FIN.DTVENC ASC) AS PARCELA_POR_NUFIN
+			FROM TGFFIN FIN
+			WHERE
+				-- somente receita
+				FIN.RECDESP = 1
+				-- empresa
+			AND ( FIN.CODEMP = @CODEMP)
+				-- filtrando o n de nota da central ou direto do financeiro (aloc)
+			AND ( FIN.NUNOTA = @NUNOTA OR FIN.NUMNOTA = @NUMNOTA)
+			-- NSU
+			AND (BH_FC_CON_GET_NSU(FIN.NUFIN) = @NSU)
+		) PARCELAS
+		WHERE NUFIN = @P_NUFIN;
+
+        RETURN @PARCELA;
+
+END;
+
+]]></sqlMssql>
+    </scripts>
+</metadata>

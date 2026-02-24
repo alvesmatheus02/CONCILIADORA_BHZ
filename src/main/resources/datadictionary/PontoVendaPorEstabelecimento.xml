@@ -1,0 +1,182 @@
+<metadados
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd"
+    xsi:schemaLocation="http://backend.sankhyatec.mgcloud.net.br/files/metadados.xsd">
+    <table name="BH_TCCESTPV" sequenceField="PONTOVENDA" sequenceType="M" nativo="N">
+        <description><![CDATA[Ponto de Venda Conciliadora]]></description>
+        <primaryKey>
+            <field name="CODEMP"/>
+            <field name="CODPARCADMIN"/>
+            <field name="ESTABELECIMENTO"/>
+            <field name="PONTOVENDA"/>
+        </primaryKey>
+        <instances>
+            <instance name="BhPontoVendaEstabelecimento">
+                <description><![CDATA[Locação Ponto de Venda]]></description>
+                <relationShip>
+                    <relation entityName="Parceiro">
+                        <fields>
+                            <field localName="CODPARCADMIN" targetName="CODPARC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhParceiroPontoVenda" remove="S" relation="OneToMany">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                            <field localName="CODPARCADMIN" targetName="CODPARCADMIN"/>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO"/>
+                            <field localName="PONTOVENDA" targetName="PONTOVENDA"/>
+                        </fields>
+                    </relation>
+
+                    <relation entityName="TipoTitulo">
+                        <fields>
+                            <field localName="CODTIPTITREC" targetName="CODTIPTIT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhTipoTituloDespesa">
+                        <fields>
+                            <field localName="CODTIPTITDES" targetName="CODTIPTIT"/>
+                        </fields>
+                    </relation>
+
+                    <relation entityName="CentroResultado">
+                        <fields>
+                            <field localName="CODCENCUSREC" targetName="CODCENCUS"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="CentroResultadoDespesa">
+                        <fields>
+                            <field localName="CODCENCUSDES" targetName="CODCENCUS"/>
+                        </fields>
+                    </relation>
+
+                    <relation entityName="Natureza">
+                        <fields>
+                            <field localName="CODNATREC" targetName="CODNAT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhNaturezaDespesa">
+                        <fields>
+                            <field localName="CODNATDES" targetName="CODNAT"/>
+                        </fields>
+                    </relation>
+
+                    <relation entityName="ContaBancaria">
+                        <fields>
+                            <field localName="CODCTABCOINTREC" targetName="CODCTABCOINT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="ContaBancariaDespesa">
+                        <fields>
+                            <field localName="CODCTABCOINTDES" targetName="CODCTABCOINT"/>
+                        </fields>
+                    </relation>
+
+                    <relation entityName="TipoOperacao">
+                        <fields>
+                            <field localName="CODTIPOPERLANC" targetName="CODTIPOPER"/>
+                        </fields>
+                        <expression><![CDATA[@ref-param[force-one-to-one=true]this.TIPMOV='I']]></expression>
+                    </relation>
+
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODEMP" dataType="M" allowSearch="S" nullable="N">
+                <description><![CDATA[Código da Empresa]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Ponto de Venda]]></prop>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="CODPARCADMIN" dataType="I" allowSearch="S" nullable="N">
+                <description><![CDATA[Código Parceiro Administração]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Ponto de Venda]]></prop>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="S" tamanho="20" allowSearch="S" nullable="N" isPresentation="S">
+                <description><![CDATA[Estabelecimento]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Ponto de Venda]]></prop>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="PONTOVENDA" dataType="S" tamanho="10" nullable="N" order="1">
+                <description><![CDATA[Cód. Ponto de Venda]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                </properties>
+            </field>
+            <field name="DESCRICAO" dataType="S" tamanho="20" nullable="N" order="2">
+                <description><![CDATA[Descrição]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                </properties>
+            </field>
+
+            <!-- Dados pra montar o adiantamento -->
+            <field name="CODTIPTITREC" dataType="M"  order="3">
+                <description><![CDATA[Cód. Tipo de Título Receita]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+            <field name="CODTIPTITDES" dataType="M"  order="4">
+                <description><![CDATA[Cód. Tipo de Título Despesa]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+
+            <field name="CODCENCUSREC" dataType="I"  order="5">
+                <description><![CDATA[Cód. Centro Resultado Receita]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+            <field name="CODCENCUSDES" dataType="I"  order="6">
+                <description><![CDATA[Cód. Centro Resultado Despesa]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+
+            <field name="CODNATREC" dataType="I"  order="7">
+                <description><![CDATA[Cód. Natureza Receita]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+            <field name="CODNATDES" dataType="I"  order="8">
+                <description><![CDATA[Cód. Natureza Despesa]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+
+            <field name="CODCTABCOINTREC" dataType="I" order="9" >
+                <description><![CDATA[Cód. Conta Receita]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+            <field name="CODCTABCOINTDES" dataType="I"  order="10">
+                <description><![CDATA[Cód. Conta Despesa]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+
+            <field name="CODTIPOPERLANC" dataType="I" order="11" >
+                <description><![CDATA[Cód. Tipo Operação Lançamento]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Dados Adiantamento]]></prop>
+                </properties>
+            </field>
+
+        </fields>
+    </table>
+</metadados>

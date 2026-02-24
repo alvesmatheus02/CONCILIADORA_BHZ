@@ -1,0 +1,49 @@
+<metadata>
+    <scripts nomeObjeto="BH_FC_CON_GET_AUT" tipoObjeto="FUNCTION" nomeTabela="BH_FC_CON_GET_AUT" executar="SE_NAO_EXISTIR">
+        <sqlOracle><![CDATA[
+         /*
+    Pertence a integração com a Conciliadora.
+*/
+CREATE OR REPLACE FUNCTION BH_FC_CON_GET_AUT(P_NUFIN NUMBER) RETURN VARCHAR2
+IS
+ V_RETORNO VARCHAR2(100);
+ V_AUX INT;
+BEGIN
+        SELECT NVL(FIN.BH_CON_CODAUT, TEF.AUTORIZACAO) INTO V_RETORNO
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE TEF.AUTORIZACAO <> '000000000000000' AND FIN.NUFIN = P_NUFIN;
+
+        SELECT CAST(V_RETORNO as int default 0 on conversion error) INTO V_AUX FROM DUAL;
+
+       IF V_AUX <= 0 THEN
+       		RETURN V_RETORNO;
+       END IF;
+
+        RETURN V_AUX;
+END;
+
+/
+
+]]></sqlOracle>
+        <sqlMssql><![CDATA[
+   /*
+    Pertence a integração com a Conciliadora.
+*/
+CREATE FUNCTION BH_FC_CON_GET_AUT(@P_NUFIN INT) RETURNS VARCHAR(100)
+as
+BEGIN
+    DECLARE
+        @RETORNO     VARCHAR(100)
+
+        SELECT @RETORNO = ISNULL(FIN.BH_CON_CODAUT, TEF.AUTORIZACAO)
+        FROM TGFFIN FIN
+        LEFT JOIN TGFTEF TEF ON TEF.NUFIN = FIN.NUFIN
+        WHERE FIN.NUFIN = @P_NUFIN;
+
+        RETURN @RETORNO;
+
+END;
+]]></sqlMssql>
+    </scripts>
+</metadata>
