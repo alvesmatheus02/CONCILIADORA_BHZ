@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCESTTIT" sequenceField="SEQUENCIA" sequenceType="A">
+        <description><![CDATA[Estabelecimento por Tipo Título (Conciliadora)]]></description>
+        <primaryKey>
+            <field name="CODTIPTIT"/>
+            <field name="SEQUENCIA"/>
+        </primaryKey>
+        <instances>
+            <instance name="BhTipoTituloEstabelecimento">
+                <description><![CDATA[Estabelecimento por Tipo Título (Conciliadora)]]></description>
+                <relationShip>
+                    <relation entityName="bhConciliadoraEstabelecimento">
+                        <fields>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO" />
+                        </fields>
+                        <expression><![CDATA[@ref-param[force-one-to-one=true]this.ATIVO='S']]></expression>
+                    </relation>
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODTIPTIT" dataType="INTEIRO" allowSearch="S" nullable="N" order="1" visibleOnSearch="S">
+                <description><![CDATA[Cód. Tipo Título]]></description>
+                <properties>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="SEQUENCIA" dataType="INTEIRO" allowSearch="S" nullable="N" order="2" visibleOnSearch="S">
+                <description><![CDATA[Sequência]]></description>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="TEXTO" size="20" allowSearch="S" nullable="N" isPresentation="S" order="3" visibleOnSearch="S">
+                <description><![CDATA[Estabelecimento]]></description>
+            </field>
+        </fields>
+    </table>
+</metadados>

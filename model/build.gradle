@@ -1,0 +1,70 @@
+repositories{
+
+    flatDir {
+        dirs("libs")
+    }
+    maven {
+        url = uri("https://artifacts-partners.sankhya.com.br/repository/maven-releases")
+    }
+}
+
+dependencies {
+
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+    implementation gradleApi()   // <<< API do Gradle (Plugin, Project, Task, etc.)
+    implementation localGroovy() // se for usar Groovy DSL
+    //compileOnly 'br.com.bolt:modelcore:1' //Libs do Sankhya
+    moduleLib 'org.jetbrains.kotlin:kotlin-stdlib-jdk8'
+
+    implementation 'jdom:jdom:1.0'
+    implementation 'org.beanshell:bsh:1.3.0'
+    implementation 'org.apache.directory.studio:org.apache.commons.io:2.1'
+    implementation 'org.apache.httpcomponents:httpclient:4.0.1'
+    implementation 'commons-fileupload:commons-fileupload:1.2'
+    implementation 'com.google.code.gson:gson:2.1'
+    implementation 'net.sf.jasperreports:jasperreports:4.0.0'
+    implementation 'org.wildfly:wildfly-spec-api:16.0.0.Final'
+    implementation 'commons-httpclient:commons-httpclient:3.0.1'
+    implementation 'org.apache.poi:poi:3.9'
+
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.moshi:moshi:1.11.0'
+    implementation 'com.squareup.moshi:moshi-kotlin:1.11.0'
+    implementation 'com.squareup.retrofit2:converter-moshi:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.9.0'
+
+    implementation 'io.mockk:mockk:1.12.3'
+    implementation 'org.junit.jupiter:junit-jupiter-api:5.4.2'
+    implementation 'org.junit.jupiter:junit-jupiter-engine:5.4.2'
+    implementation 'org.assertj:assertj-core:3.11.1'
+
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.10.3'
+    implementation 'com.fasterxml.jackson.module:jackson-module-kotlin:2.10.3'
+    implementation 'org.codehaus.woodstox:stax2-api:3.0.1'
+    implementation 'org.slf4j:slf4j-jdk14:1.7.25'
+    implementation 'org.jacoco:org.jacoco.core:0.8.5'
+
+    implementation "net.coobird:thumbnailator:0.4.1"
+    implementation 'org.threeten:threetenbp:1.6.8'
+    moduleLib fileTree(dir: 'libs', include: '*.jar')
+    moduleLib name: 'lugh-lib-6.6.75'
+    moduleLib 'org.jetbrains.kotlin:kotlin-reflect'
+    moduleLib 'org.nield:kotlin-statistics:1.2.1'
+    moduleLib 'com.squareup.retrofit2:retrofit:2.9.0'
+    moduleLib 'com.squareup.moshi:moshi:1.11.0'
+    moduleLib 'com.squareup.moshi:moshi-kotlin:1.11.0'
+    moduleLib 'com.squareup.retrofit2:converter-moshi:2.9.0'
+    moduleLib 'com.squareup.retrofit2:converter-scalars:2.9.0'
+    moduleLib 'com.squareup.okhttp3:okhttp:4.9.0'
+    moduleLib 'com.squareup.okhttp3:logging-interceptor:4.9.0'
+
+
+
+
+}
+test {
+    useJUnitPlatform()
+}

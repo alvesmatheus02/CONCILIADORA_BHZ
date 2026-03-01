@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCLOG" sequenceType="A" sequenceField="SEQUENCIA">
+        <description><![CDATA[Logger Conciliadora]]></description>
+        <primaryKey>
+            <field name="CODEMP"/>
+            <field name="CODPARCADMIN"/>
+            <field name="ESTABELECIMENTO"/>
+            <field name="SEQUENCIA"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraLogger">
+                <description><![CDATA[Logger Conciliadora]]></description>
+                <relationShip>
+                    <relation entityName="Usuario">
+                        <fields>
+                            <field localName="CODUSU" targetName="CODUSU"/>
+                        </fields>
+                    </relation>
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODEMP"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Código da Empresa]]></description>
+            </field>
+            <field name="CODPARCADMIN"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Código Parceiro Administração]]></description>
+            </field>
+            <field name="SEQUENCIA"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Sequência]]></description>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="TEXTO" size="20" allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N" isPresentation="S">
+                <description><![CDATA[Estabelecimento]]></description>
+            </field>
+            <field name="STACK"  dataType="CAIXA_TEXTO" size="4000" allowSearch="N" allowDefault="S" visibleOnSearch="S" >
+                <description><![CDATA[Stack]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="REGISTRO"  dataType="CAIXA_TEXTO" size="4000"  allowSearch="N" allowDefault="S" visibleOnSearch="S" >
+                <description><![CDATA[Registro]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="DHMOV"  dataType="DATA_HORA"   allowSearch="N" allowDefault="S" visibleOnSearch="S" >
+                <description><![CDATA[Data Movimento]]></description>
+                <expression><![CDATA[$ctx_dh_atual]]></expression>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="CODUSU"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="5">
+                <description><![CDATA[Cód. Usuário]]></description>
+                <expression><![CDATA[$ctx_usuario_logado]]></expression>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+        </fields>
+    </table>
+</metadados>

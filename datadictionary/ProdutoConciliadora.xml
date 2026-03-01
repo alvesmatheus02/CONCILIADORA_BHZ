@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCPRO" sequenceType="M">
+        <description><![CDATA[Produtos Conciliadora]]></description>
+        <primaryKey>
+            <field name="CODPRODCC"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraProduto">
+                <description><![CDATA[ProdutosConciliadora]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODPRODCC" dataType="INTEIRO" calculated="N" allowSearch="S" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Código Produto]]></description>
+            </field>
+            <field name="DESCRCC" dataType="TEXTO" size="50" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S" isPresentation="S">
+                <description><![CDATA[Descrição]]></description>
+            </field>
+            <field name="CODOPERCC" dataType="INTEIRO" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Código da Operadora]]></description>
+            </field>
+            <field name="DESCROPERCC" dataType="TEXTO" size="50" calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Descrição Operadora]]></description>
+            </field>
+        </fields>
+    </table>
+</metadados>

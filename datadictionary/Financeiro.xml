@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <nativeTable name="TGFFIN" >
+        <instances>
+            <instance name="Financeiro" >
+                <relationShip>
+                    <relation entityName="bhParceiroOriginal">
+                        <fields>
+                            <field localName="BH_CODPARCORIG" targetName="CODPARC"/>
+                        </fields>
+                    </relation>
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="BH_CON_NSU" dataType="TEXTO" size="50" nullable="S"  allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) NSU]]></description>
+                <documentation><![CDATA[Preenchido somente via integraçao]]></documentation>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Dados]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_CODAUT" dataType="TEXTO" size="50" nullable="S" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Cód. Autorização]]></description>
+                <documentation><![CDATA[Preenchido somente via integraçao]]></documentation>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Dados]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_TID" dataType="TEXTO" size="50" nullable="S"  allowSearch="S" visibleOnSearch="S">
+                <documentation><![CDATA[Preenchido somente via integraçao]]></documentation>
+                <description><![CDATA[(Conciliadora) TID]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Dados]]></prop>
+                </properties>
+            </field>
+            <field name="BH_IDTRANSACAO" dataType="TEXTO" size="50" nullable="S"  allowSearch="S" visibleOnSearch="S">
+                <documentation><![CDATA[Preenchido somente pelo sistema]]></documentation>
+                <description><![CDATA[(Conciliadora) ID Transacao]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Dados]]></prop>
+                </properties>
+            </field>
+            <field name="BHTERMINAL" dataType="TEXTO" size="20" nullable="S"  allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Nro. Terminal de Venda]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Dados]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CODPARCORIG" dataType="INTEIRO" nullable="S"  allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Cód. Parceiro Origem]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Dados]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CONSTATUSMENSAGEM" dataType="TEXTO" size="50"  allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Status]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Status]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CONDIVERGENCIA" dataType="TEXTO" size="100" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Divergência]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Status]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CONDTPAG" dataType="DATA" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Data Pagamento]]></description>
+                <properties>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="UITabName"><![CDATA[BH - Conciliadora]]></prop>
+                    <prop name="UIGroupName"><![CDATA[Status]]></prop>
+                </properties>
+            </field>
+        </fields>
+    </nativeTable>
+</metadados>

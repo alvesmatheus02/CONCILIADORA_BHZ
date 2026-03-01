@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+
+    <!--
+        Para mais informações sobre a criação e utilização do Menu,
+        consulte a documentação oficial da Sankhya em: https://developer.sankhya.com.br/docs/06_menu
+    -->
+
+    <menu id="template" description="Addon Template" icon="/$ctx/assets/icon.png">
+F
+        <folder id="relatorios" description="Relatórios">
+            <dashboard id="dashboard" file="dashboardAtendimento.xml" description="Dashboard Atendimentos"/>
+        </folder>
+
+        <ui id="Conciliadora" url="/$ctx/Estabelecimento.xhtml5" description="(Conciliadora) Estabelecimento"/>
+
+        <dynamicForm instance="bhConciliadoraMeioCaptura" id="bhConciliadoraMeioCaptura"  description="(Conciliadora) Meio Captura"/>
+        <dynamicForm instance="bhConciliadoraProduto" id="bhConciliadoraProduto"  description="(Conciliadora) Produto"/>
+
+    </menu>
+</metadados>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <nativeTable name="TGFPAR">
+        <instances>
+            <instance name="Parceiro">
+                <description><![CDATA[Parceiro Original]]></description>
+            </instance>
+            <instance name="BhParceiroLocacaoPontoVenda">
+                <description><![CDATA[Parceiro Locação Ponto Venda]]></description>
+            </instance>           
+            <instance name="bhParceiroOriginal">
+                <description><![CDATA[Parceiro Original]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODPARC" dataType="INTEIRO"  allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Código Parceiro]]></description>
+            </field>
+        </fields>
+    </nativeTable>
+</metadados>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCOPC" sequenceType="M">
+        <description><![CDATA[MeioCapturaConciliadora]]></description>
+        <primaryKey>
+            <field name="CODMDC"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraMeioCaptura">
+                <description><![CDATA[MeioCapturaConciliadora]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODMDC"  dataType="INTEIRO" calculated="N" allowSearch="S" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Código Produto]]></description>
+            </field>
+            <field name="DESCRMDC" dataType="TEXTO" size="50"  calculated="N" allowSearch="N" allowDefault="S" visibleOnSearch="S" isPresentation="S">
+                <description><![CDATA[Descrição]]></description>
+            </field>
+        </fields>
+    </table>
+</metadados>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <nativeTable name="TSICTA">
+        <instances>
+            <instance name="ContaBancaria">
+                <description><![CDATA[ContaBancaria]]></description>
+            </instance>
+            <instance name="BhContaBancariaDespesa">
+                <description><![CDATA[Conta Bancária Despesa]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODCTABCOINT" dataType="INTEIRO" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Conta Bancaria]]></description>
+            </field>
+        </fields>
+    </nativeTable>
+</metadados>

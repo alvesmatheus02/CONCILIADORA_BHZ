@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <nativeTable name="TGFNAT" >
+        <instances>
+            <instance name="Natureza">
+                <description><![CDATA[Natureza]]></description>
+            </instance>
+            <instance name="BhNaturezaDespesa">
+                <description><![CDATA[Natureza Despesa]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODNAT" dataType="INTEIRO" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Natureza]]></description>
+            </field>
+        </fields>
+    </nativeTable>
+</metadados>

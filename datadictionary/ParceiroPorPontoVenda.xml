@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCESTPVPARC" sequenceField="SEQUENCIA" sequenceType="A">
+        <description><![CDATA[Ponto de Venda/Parceiro Conciliadora]]></description>
+        <primaryKey>
+            <field name="CODEMP"/>
+            <field name="CODPARCADMIN"/>
+            <field name="ESTABELECIMENTO"/>
+            <field name="PONTOVENDA"/>
+            <field name="SEQUENCIA"/>
+        </primaryKey>
+        <instances>
+            <instance name="BhParceiroPontoVenda">
+                <description><![CDATA[Parceiros/PV]]></description>
+                <relationShip>
+                    <relation entityName="Parceiro">
+                        <fields>
+                            <field localName="CODPARCADMIN" targetName="CODPARC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhParceiroLocacaoPontoVenda">
+                        <fields>
+                            <field localName="CODPARC" targetName="CODPARC"/>
+                        </fields>
+                    </relation>
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODEMP" dataType="INTEIRO" allowSearch="S" nullable="N" visibleOnSearch="S">
+                <description><![CDATA[Código da Empresa]]></description>
+                <properties>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="CODPARCADMIN" dataType="INTEIRO" allowSearch="S" nullable="N" visibleOnSearch="S">
+                <description><![CDATA[Código Parceiro Administração]]></description>
+                <properties>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="TEXTO" size="20" visibleOnSearch="S" allowSearch="S" nullable="N" isPresentation="S">
+                <description><![CDATA[Estabelecimento]]></description>
+                <properties>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="PONTOVENDA"  dataType="TEXTO" size="10"  nullable="N" visibleOnSearch="S" allowSearch="S">
+                <description><![CDATA[Cód. Ponto de Venda]]></description>
+                <properties>
+                    <prop name="visivel"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="SEQUENCIA" dataType="INTEIRO" nullable="N" visibleOnSearch="S" allowSearch="S">
+                <description><![CDATA[Sequência]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                    <prop name="readonly"><![CDATA[S]]></prop>
+                </properties>
+            </field>
+            <field name="DTINI" dataType="DATA" nullable="N" order="1" visibleOnSearch="S" allowSearch="S">
+                <description><![CDATA[Data Início]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                    <prop name="required"><![CDATA[S]]></prop>
+                </properties>
+            </field>
+            <field name="DTFIN" dataType="DATA" nullable="N" order="2" visibleOnSearch="S" allowSearch="S">
+                <description><![CDATA[Data Final]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                    <prop name="required"><![CDATA[S]]></prop>
+                </properties>
+            </field>
+            <field name="CODPARC" dataType="INTEIRO" nullable="N" order="3" visibleOnSearch="S" allowSearch="S">
+                <description><![CDATA[Cód. Parceiro]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                    <prop name="required"><![CDATA[S]]></prop>
+                </properties>
+            </field>
+        </fields>
+    </table>
+</metadados>

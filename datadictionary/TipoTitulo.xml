@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <nativeTable name="TGFTIT">
+        <instances>
+            <instance name="TipoTitulo">
+                <description>TipoTitulo</description>
+                <relationShip>
+                    <relation entityName="bhConciliadoraProduto" removeCascade="S">
+                        <fields>
+                            <field localName="BH_CON_CODPRODCC" targetName="CODPRODCC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="bhConciliadoraMeioCaptura" removeCascade="S">
+                        <fields>
+                            <field localName="BH_CON_CODMDC" targetName="CODMDC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhTipoTituloEstabelecimento" relation="OneToMany">
+                        <fields>
+                            <field localName="CODTIPTIT" targetName="CODTIPTIT"/>
+                        </fields>
+                    </relation>
+                </relationShip>
+            </instance>
+            <instance name="BhTipoTituloDespesa">
+                <description><![CDATA[Tipo de Título Despesa]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="BH_CON_CODPRODCC" dataType="INTEIRO" nullable="S" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Cód. Produto Cartão]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_CODMDC" dataType="INTEIRO" nullable="S" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Cód. Meio Captura]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_PARTICIPACONCILIADORA" dataType="LISTA" size="1" nullable="S" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Participa da Integração com a Conciliadora]]></description>
+                <fieldOptions>
+                    <option value="S">Sim</option>
+                    <option value="N">Não</option>
+                </fieldOptions>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+            <field name="BH_CON_CONMODALIDADE" dataType="LISTA" size="1" nullable="S" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[(Conciliadora) Modalidade Conciliadora]]></description>
+                <fieldOptions>
+                    <option value="0">Débito</option>
+                    <option value="1">Crédito a Vista</option>
+                    <option value="2">Crédito Parcelado</option>
+                    <option value="3">Benefício</option>
+                </fieldOptions>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Conciliadora]]></prop>
+                </properties>
+            </field>
+        </fields>
+    </nativeTable>
+</metadados>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCEST" sequenceType="M">
+        <description><![CDATA[EstabelecimentoConciliadora]]></description>
+        <primaryKey>
+            <field name="CODEMP"/>
+            <field name="CODPARCADMIN"/>
+            <field name="ESTABELECIMENTO"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraEstabelecimento">
+                <description><![CDATA[Estabelecimento Conciliadora]]></description>
+                <relationShip>
+                    <relation entityName="Parceiro">
+                        <fields>
+                            <field localName="CODPARCADMIN" targetName="CODPARC"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="Natureza">
+                        <fields>
+                            <field localName="CODNATBAIXA" targetName="CODNAT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="Empresa">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="CentroResultado">
+                        <fields>
+                            <field localName="CODCENCUSBAIXA" targetName="CODCENCUS"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="ContaBancaria">
+                        <fields>
+                            <field localName="CODCTABCOINT" targetName="CODCTABCOINT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="Natureza2">
+                        <fields>
+                            <field localName="CODNATALUGUEL" targetName="CODNAT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="CentroResultadoDespesa">
+                        <fields>
+                            <field localName="CODCENCUSALUGUEL" targetName="CODCENCUS"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="Projeto2">
+                        <fields>
+                            <field localName="CODPROJALUGUEL" targetName="CODPROJ"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="TipoTitulo">
+                        <fields>
+                            <field localName="CODTIPTITALUGUEL" targetName="CODTIPTIT"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="TipoOperacao">
+                        <expression><![CDATA[@ref-param[force-one-to-one=true]this.TIPMOV='G']]></expression>
+                        <fields>
+                            <field localName="CODTIPOPERALUGUEL" targetName="CODTIPOPER"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="bhConciliadoraVendas" removeCascade="S"  relation="OneToMany">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                            <field localName="CODPARCADMIN" targetName="CODPARCADMIN"/>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="bhConciliadoraLogger" removeCascade="S"  relation="OneToMany">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                            <field localName="CODPARCADMIN" targetName="CODPARCADMIN"/>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="bhConciliadoraPagamentos" removeCascade="S"  relation="OneToMany">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                            <field localName="CODPARCADMIN" targetName="CODPARCADMIN"/>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="bhConciliadoraCancelamentos" removeCascade="S"  relation="OneToMany">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                            <field localName="CODPARCADMIN" targetName="CODPARCADMIN"/>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO"/>
+                        </fields>
+                    </relation>
+                    <relation entityName="BhPontoVendaEstabelecimento" removeCascade="S" relation="OneToMany">
+                        <fields>
+                            <field localName="CODEMP" targetName="CODEMP"/>
+                            <field localName="CODPARCADMIN" targetName="CODPARCADMIN"/>
+                            <field localName="ESTABELECIMENTO" targetName="ESTABELECIMENTO"/>
+                        </fields>
+                        <expression><![CDATA[@ref-param[show-on-ui=TSIPAR.BH_CONALUPV]]]></expression>
+                    </relation>
+                </relationShip>
+            </instance>
+        </instances>
+        <fields>
+            <field name="CODEMP"  dataType="INTEIRO"   allowSearch="S"
+                   allowDefault="S" visibleOnSearch="S" nullable="N" >
+                <description><![CDATA[Código da Empresa]]></description>
+                <properties>
+                    <prop name="filterConsFilLig"><![CDATA[S]]></prop>
+                    <prop name="filterVoidExpression"><![CDATA[N]]></prop>
+                    <prop name="filterKeepLast"><![CDATA[S]]></prop>
+                    <prop name="filterOrder"><![CDATA[0]]></prop>
+                    <prop name="filterDefaultValue"><![CDATA[NaN]]></prop>
+                    <prop name="filterRequired"><![CDATA[N]]></prop>
+                    <prop name="filterType"><![CDATA[default]]></prop>
+                </properties>
+            </field>
+            <field name="CODPARCADMIN"  dataType="INTEIRO"   allowSearch="S"
+                   allowDefault="S" visibleOnSearch="S" nullable="N" >
+                <description><![CDATA[Código Parceiro Administração]]></description>
+                <properties>
+                    <prop name="filterConsFilLig"><![CDATA[S]]></prop>
+                    <prop name="filterVoidExpression"><![CDATA[N]]></prop>
+                    <prop name="filterKeepLast"><![CDATA[S]]></prop>
+                    <prop name="filterOrder"><![CDATA[1]]></prop>
+                    <prop name="filterDefaultValue"><![CDATA[NaN]]></prop>
+                    <prop name="filterRequired"><![CDATA[N]]></prop>
+                    <prop name="filterType"><![CDATA[default]]></prop>
+                </properties>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="TEXTO" size="20"
+                   allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Estabelecimento]]></description>
+                <properties>
+                    <prop name="filterConsFilLig"><![CDATA[S]]></prop>
+                    <prop name="filterVoidExpression"><![CDATA[N]]></prop>
+                    <prop name="filterKeepLast"><![CDATA[S]]></prop>
+                    <prop name="filterOrder"><![CDATA[2]]></prop>
+                    <prop name="filterRequired"><![CDATA[N]]></prop>
+                    <prop name="filterType"><![CDATA[default]]></prop>
+                </properties>
+            </field>
+            <field name="DESCRICAO" dataType="TEXTO" size="30" isPresentation="S" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Descrição]]></description>
+                <properties>
+                    <prop name="filterConsFilLig"><![CDATA[S]]></prop>
+                    <prop name="filterVoidExpression"><![CDATA[N]]></prop>
+                    <prop name="filterKeepLast"><![CDATA[S]]></prop>
+                    <prop name="filterOrder"><![CDATA[3]]></prop>
+                    <prop name="filterRequired"><![CDATA[N]]></prop>
+                    <prop name="filterType"><![CDATA[default]]></prop>
+                </properties>
+            </field>
+            <field name="CODOPERCC"  dataType="INTEIRO" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Código Operadora]]></description>
+            </field>
+            <field name="IDEMP" dataType="INTEIRO" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[ID Empresa]]></description>
+            </field>
+            <field name="CODCENCUSBAIXA"  dataType="INTEIRO" allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="10">
+                <description><![CDATA[Centro de Resultado Baixa]]></description>
+            </field>
+            <field name="CODNATBAIXA"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="10">
+                <description><![CDATA[Cód. Natureza Baixa]]></description>
+            </field>
+            <field name="CODNATALUGUEL"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="10">
+                <description><![CDATA[Cód. Natureza Aluguel]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Taxa Aluguel]]></prop>
+                </properties>
+            </field>
+            <field name="CODCENCUSALUGUEL"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="10">
+                <description><![CDATA[Cód. Centro Resultado Aluguel]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Taxa Aluguel]]></prop>
+                </properties>
+            </field>
+            <field name="CODPROJALUGUEL"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="10">
+                <description><![CDATA[Cód. Projeto Aluguel]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Taxa Aluguel]]></prop>
+                </properties>
+            </field>
+            <field name="CODTIPTITALUGUEL"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  size="10">
+                    <description><![CDATA[Cód. Tipo Titulo Aluguel]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Taxa Aluguel]]></prop>
+                </properties>
+            </field>
+            <field name="CODTIPOPERALUGUEL"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S"  >
+                <description><![CDATA[Cód. Tipo Operaçao Aluguel]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[Taxa Aluguel]]></prop>
+                </properties>
+            </field>
+            <field name="SENHAEMP"  dataType="TEXTO" size="100"   allowSearch="N" allowDefault="S" visibleOnSearch="S" >
+                <description><![CDATA[Senha Empresa]]></description>
+            </field>
+            <field name="ATIVO"  dataType="CHECKBOX" allowSearch="S" visibleOnSearch="S">
+                <description><![CDATA[Ativo]]></description>
+                <properties>
+                    <prop name="UITabName"><![CDATA[__main]]></prop>
+                </properties>
+            </field>
+            <field name="CODCTABCOINT"  dataType="INTEIRO"   allowSearch="S" allowDefault="S" visibleOnSearch="S" >
+                <description><![CDATA[Conta da Baixa (Opcional)]]></description>
+            </field>
+            <field name="DTULTPAG"  dataType="DATA"   allowSearch="S" allowDefault="S" visibleOnSearch="S" >
+                <description><![CDATA[Data Última Busca Pagamento (Opcional)]]></description>
+            </field>
+        </fields>
+    </table>
+</metadados>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="iso-8859-1" ?>
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+    <table name="BH_TCCESTCAN" sequenceType="A" sequenceField="SEQUENCIA">
+        <description><![CDATA[Cancelamentos]]></description>
+        <primaryKey>
+            <field name="CODEMP"/>
+            <field name="CODPARCADMIN"/>
+            <field name="ESTABELECIMENTO"/>
+            <field name="TID"/>
+            <field name="NSU"/>
+            <field name="PARCELA"/>
+            <field name="SEQUENCIA"/>
+        </primaryKey>
+        <instances>
+            <instance name="bhConciliadoraCancelamentos">
+                <description><![CDATA[Cancelamentos]]></description>
+            </instance>
+        </instances>
+        <fields>
+            <field name="SEQUENCIA" dataType="INTEIRO" allowSearch="S" nullable="N" visibleOnSearch="S">
+                <description><![CDATA[Sequência]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="TID" dataType="TEXTO" size="20" allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Tid]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="NSU" dataType="TEXTO" size="100" allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Nsu]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="PARCELA" dataType="DECIMAL" allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Parcela]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="nuCasasDecimais"><![CDATA[2]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="CODEMP" dataType="INTEIRO" allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Código da Empresa]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="ESTABELECIMENTO" dataType="TEXTO" size="20" allowSearch="S" allowDefault="S" visibleOnSearch="S"
+                   nullable="N">
+                <description><![CDATA[Estabelecimento]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="CODPARCADMIN" dataType="INTEIRO" allowSearch="S" allowDefault="S" visibleOnSearch="S" nullable="N">
+                <description><![CDATA[Código Parceiro Administração]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[N]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="DATA" dataType="DATA" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Data de Cancelamento]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="NUFIN" dataType="INTEIRO" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Nro. Único Financeiro]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="DESDOBRAMENTO" dataType="INTEIRO" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Desdobramento]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="MOTIVO" dataType="TEXTO" size="100" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Motivo]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="ADQID" dataType="INTEIRO" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Adq. ID]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="ADQUIRINTE" dataType="TEXTO" size="20" allowSearch="N" allowDefault="S" visibleOnSearch="S">
+                <description><![CDATA[Adquirente]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+            <field name="VLRBRUTO" dataType="DECIMAL" allowSearch="N" allowDefault="N" visibleOnSearch="N">
+                <description><![CDATA[Vlr. Bruto]]></description>
+                <properties>
+                    <prop name="nullable"><![CDATA[S]]></prop>
+                    <prop name="visivel"><![CDATA[S]]></prop>
+                    <prop name="readOnly"><![CDATA[S]]></prop>
+                    <prop name="requerido"><![CDATA[N]]></prop>
+                    <prop name="combobox"><![CDATA[N]]></prop>
+                </properties>
+            </field>
+        </fields>
+    </table>
+</metadados>
